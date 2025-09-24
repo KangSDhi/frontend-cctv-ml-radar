@@ -1,5 +1,8 @@
 package com.example.mycctvradar
 
+import android.Manifest
+import android.content.Context
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -32,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.app.ActivityCompat
 import com.example.mycctvradar.ui.theme.MyCCTVRadarTheme
 import kotlinx.coroutines.delay
 import java.time.DayOfWeek
@@ -44,13 +48,28 @@ class MainActivity : ComponentActivity() {
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                0
+            )
+        }
         enableEdgeToEdge()
         setContent {
             MyCCTVRadarTheme {
                 CCTVScreen()
             }
         }
+
+        startCCTVService(this)
     }
+}
+
+@RequiresApi(Build.VERSION_CODES.O)
+fun startCCTVService(context: Context) {
+    val serviceIntent = Intent(context, CCTVForegroundService::class.java)
+    context.startForegroundService(serviceIntent)
 }
 
 @Composable
