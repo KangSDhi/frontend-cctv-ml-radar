@@ -28,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.mycctvradar.dto.CCTVResponse
@@ -74,7 +75,12 @@ fun CCTVScreen(){
         Box(Modifier.padding(innerPadding).fillMaxSize()) {
             when {
                 error != null -> Text("Error: $error")
-                response == null -> CircularProgressIndicator()
+                response == null -> Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
                 else -> {
                     val list = response!!.data
                     LazyColumn(
