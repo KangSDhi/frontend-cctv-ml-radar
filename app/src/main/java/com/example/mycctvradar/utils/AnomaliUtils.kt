@@ -23,7 +23,7 @@ fun getAnomaliStatus(objek: Int, isoString: String): String {
     val start = LocalTime.of(8, 30)
 
     // Senin–Kamis: 08:30–15:00
-    val endMonThu = LocalTime.of(15, 0)
+    val endMonThu = LocalTime.of(15, 10)
 
     // Jumat: 08:30–12:00
     val endFri = LocalTime.of(12, 0)
