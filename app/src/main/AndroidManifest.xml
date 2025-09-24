@@ -20,6 +20,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MyCCTVRadar">
+        <service
+            android:name=".services.CCTVForegroundService"
+            android:foregroundServiceType="shortService"/>
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -31,8 +34,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <service android:name=".CCTVForegroundService"
-            android:foregroundServiceType="shortService"/>
     </application>
 
 </manifest>
